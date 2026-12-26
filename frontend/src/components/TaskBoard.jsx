@@ -19,7 +19,7 @@ export default function TaskBoard({
     {
       key: 'todo',
       title: 'Chưa hoàn thành',
-      badgeClass: 'bg-slate-900 text-white',
+      badgeClass: 'bg-slate-900 text-white dark:bg-slate-700 dark:text-slate-100',
       items: todoTasks,
       showAdd: true,
     },
@@ -62,7 +62,7 @@ export default function TaskBoard({
       {columns.map((col) => (
         <section
           key={col.key}
-          className="flex flex-col rounded-2xl border border-slate-200/70 bg-slate-100/70 p-3.5"
+          className="flex flex-col rounded-2xl border border-slate-200/70 bg-slate-100/70 p-3.5 transition-colors dark:border-slate-800 dark:bg-slate-900/60"
         >
           {/* Column Header */}
           <div className="mb-3 flex items-center justify-between">
@@ -72,7 +72,7 @@ export default function TaskBoard({
               >
                 {col.title}
               </span>
-              <span className="flex h-6 min-w-6 items-center justify-center rounded-md border border-slate-200 bg-white px-1.5 text-xs font-semibold text-slate-700">
+              <span className="flex h-6 min-w-6 items-center justify-center rounded-md border border-slate-200 bg-white px-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                 {col.items.length}
               </span>
             </div>
@@ -82,7 +82,7 @@ export default function TaskBoard({
                 type="button"
                 onClick={onOpenCreate}
                 title="Thêm công việc mới"
-                className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 transition hover:bg-white hover:text-blue-600 cursor-pointer"
+                className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 transition hover:bg-white hover:text-blue-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-blue-400 cursor-pointer"
               >
                 <Plus className="h-4 w-4" />
               </button>
@@ -91,7 +91,7 @@ export default function TaskBoard({
 
           {/* Cards */}
           {col.items.length === 0 ? (
-            <div className="flex min-h-28 items-center justify-center rounded-xl border border-dashed border-slate-300/80 bg-white/50 p-4 text-center text-xs text-slate-400">
+            <div className="flex min-h-28 items-center justify-center rounded-xl border border-dashed border-slate-300/80 bg-white/50 p-4 text-center text-xs text-slate-400 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-500">
               Không có công việc nào trong mục này
             </div>
           ) : (

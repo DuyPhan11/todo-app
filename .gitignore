@@ -17,3 +17,7 @@ npm-debug.log*
 # OS files
 .DS_Store
 Thumbs.db
+
+# Submission folder (excluded from Git)
+ToDoApp-NopBai/
+

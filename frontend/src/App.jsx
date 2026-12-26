@@ -44,6 +44,30 @@ export default function App() {
   const [busyTaskId, setBusyTaskId] = useState(null);
 
   const [toast, setToast] = useState(null);
+  const [theme, setTheme] = useState(() => {
+    if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) {
+      return 'dark';
+    }
+    return 'light';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // Ignore storage errors (e.g. private browsing restrictions)
+    }
+  }, [theme]);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   const showToast = useCallback((message, type = 'success') => {
     setToast({ message, type });
@@ -148,21 +172,23 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
       <Header
         search={search}
         onSearchChange={setSearch}
         onOpenCreate={handleOpenCreate}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       />
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
         {/* Page Heading */}
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
               My Tasks
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Theo dõi tiến độ, mức độ ưu tiên và hạn hoàn thành công việc của bạn.
             </p>
           </div>
@@ -170,7 +196,7 @@ export default function App() {
             type="button"
             onClick={loadTasks}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 self-start rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900 disabled:opacity-50 sm:self-auto cursor-pointer"
+            className="inline-flex items-center gap-1.5 self-start rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900 disabled:opacity-50 sm:self-auto dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white cursor-pointer"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Làm mới
@@ -196,8 +222,8 @@ export default function App() {
 
         {/* Content Area */}
         {loadError ? (
-          <div className="rounded-2xl border border-rose-200 bg-white p-8 text-center shadow-xs">
-            <p className="text-sm font-semibold text-rose-700">{loadError}</p>
+          <div className="rounded-2xl border border-rose-200 bg-white p-8 text-center shadow-xs dark:border-rose-800/70 dark:bg-slate-900">
+            <p className="text-sm font-semibold text-rose-700 dark:text-rose-400">{loadError}</p>
             <button
               type="button"
               onClick={loadTasks}
@@ -212,23 +238,23 @@ export default function App() {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-56 animate-pulse rounded-2xl border border-slate-200 bg-white p-4"
+                className="h-56 animate-pulse rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
               >
-                <div className="h-5 w-28 rounded-lg bg-slate-200" />
-                <div className="mt-4 h-20 rounded-xl bg-slate-100" />
-                <div className="mt-3 h-20 rounded-xl bg-slate-100" />
+                <div className="h-5 w-28 rounded-lg bg-slate-200 dark:bg-slate-800" />
+                <div className="mt-4 h-20 rounded-xl bg-slate-100 dark:bg-slate-800/60" />
+                <div className="mt-3 h-20 rounded-xl bg-slate-100 dark:bg-slate-800/60" />
               </div>
             ))}
           </div>
         ) : tasks.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center dark:border-slate-700 dark:bg-slate-900">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
               <ClipboardList className="h-6 w-6" />
             </div>
-            <h2 className="mt-4 text-base font-semibold text-slate-900">
+            <h2 className="mt-4 text-base font-semibold text-slate-900 dark:text-slate-100">
               Chưa có công việc nào phù hợp
             </h2>
-            <p className="mt-1 max-w-md text-sm text-slate-500">
+            <p className="mt-1 max-w-md text-sm text-slate-500 dark:text-slate-400">
               {filter !== 'all' || priorityFilter || debouncedSearch
                 ? 'Thử xóa bộ lọc hoặc từ khóa tìm kiếm để xem toàn bộ công việc.'
                 : 'Hãy tạo công việc đầu tiên để bắt đầu quản lý tiến độ và thời hạn.'}
@@ -242,7 +268,7 @@ export default function App() {
                     setPriorityFilter('');
                     setSearch('');
                   }}
-                  className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 cursor-pointer"
+                  className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer"
                 >
                   Xóa bộ lọc
                 </button>
